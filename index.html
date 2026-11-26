@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas des localités de Côte d’Ivoire</title>
+  <!-- Bibliothèques externes (Leaflet + routage) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <!-- Feuille de style de l'application -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="map"></div>
+
+  <!-- Barre de recherche + bouton itinéraire -->
+  <header class="barre">
+    <div class="recherche">
+      <input id="q" type="search" placeholder="Rechercher une localité, un village…" autocomplete="off" aria-label="Recherche">
+      <button id="btn-itineraire" class="btn-icone" title="Itinéraire" aria-label="Itinéraire">⇄</button>
+      <ul id="resultats" hidden></ul>
+    </div>
+  </header>
+
+  <!-- Panneau des couches (groupes repliables) -->
+  <aside class="panneau" id="panneau">
+    <button class="panneau-toggle" id="panneau-toggle" aria-label="Afficher/masquer les couches">☰</button>
+    <div class="panneau-corps">
+      <details open><summary>Fonds de carte</summary><div id="liste-fonds"></div></details>
+      <details open><summary>Couches</summary><div id="liste-couches"></div></details>
+    </div>
+  </aside>
+
+  <!-- Panneau itinéraire -->
+  <section class="route" id="route" hidden>
+    <div class="route-tete"><strong>Itinéraire</strong><button id="route-fermer" class="btn-icone">✕</button></div>
+    <label>Départ <input id="route-depart" placeholder="Ma position"></label>
+    <label>Arrivée <input id="route-arrivee" placeholder="Choisir via recherche, popup ou clic carte"></label>
+    <div class="route-modes" id="route-modes">
+      <button data-mode="car" class="actif">Voiture</button>
+      <button data-mode="bike">Vélo</button>
+      <button data-mode="foot">À pied</button>
+    </div>
+    <div class="route-actions">
+      <button id="route-clic-depart">Départ sur la carte</button>
+      <button id="route-ma-pos">Ma position</button>
+    </div>
+    <div id="route-resume"></div>
+  </section>
+
+  <button id="btn-locate" class="fab" title="Ma position" aria-label="Ma position">◎</button>
+  <div id="toast" hidden></div>
+
+  <!-- Scripts : l'ordre compte (config → utils → modules → main) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/carte.js"></script>
+  <script src="js/couches.js"></script>
+  <script src="js/recherche.js"></script>
+  <script src="js/itineraire.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

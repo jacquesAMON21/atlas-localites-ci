@@ -1,0 +1,2 @@
+Application de webmapping (Leaflet) pour explorer les localités et villages de Côte d'Ivoire : fonds OSM, satellite et topographique, couches GeoJSON activables, recherche, localisation et itinéraires.
+#leaflet #webmapping #gis #geojson #cote-divoire  #openstreetmap
